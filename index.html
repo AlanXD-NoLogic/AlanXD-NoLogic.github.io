@@ -422,8 +422,7 @@
         <span id="toastMsg">Action completed</span>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
+<script>
         // Gantry CAD Images from uploaded assets
         const gantryCADImages = {
             isometric: "98ec41a8-f8c6-476c-9777-62190a4758ea_4d1dea.jpeg",
@@ -442,6 +441,26 @@
                 document.head.appendChild(s);
             }
         })();
+
+        // Lightbox Controls for Enlarging Images on Click
+        function openLightbox(src, caption = '') {
+            const lightbox = document.getElementById('imageLightbox');
+            const img = document.getElementById('lightboxImg');
+            const cap = document.getElementById('lightboxCaption');
+            if (!lightbox || !img || !src) return;
+            img.src = src;
+            img.alt = caption || 'Expanded project image';
+            if (cap) cap.textContent = caption;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('imageLightbox');
+            if (!lightbox) return;
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
 
         // Default Pre-loaded Projects
         const defaultProjects = [
@@ -493,29 +512,30 @@
                     </div>
                     <div class="mt-6 space-y-4 pt-4 border-t border-slate-700">
                         <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Kinematic & Dynamic Simulation Results</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <p class="text-xs text-slate-400">Click any image to enlarge full size.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             <div>
-                                <img src="Four Bar Mechanism/trace_paths.png" alt="Four-Bar Coupler Trace Paths" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/trace_paths.png" alt="Four-Bar Coupler Trace Paths" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Coupler Trace Paths (1/4, 1/2, 3/4)</p>
                             </div>
                             <div>
-                                <img src="Four Bar Mechanism/dof_before.png" alt="Gruebler Count 9 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/dof_before.png" alt="Gruebler Count 9 Redundancies" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Initial DOF Check (9 Redundancies)</p>
                             </div>
                             <div>
-                                <img src="Four Bar Mechanism/dof_after.png" alt="Resolved 0 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/dof_after.png" alt="Resolved 0 Redundancies" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Resolved Constraints (0 Redundancies)</p>
                             </div>
                             <div>
-                                <img src="Four Bar Mechanism/linear_velocity.png" alt="X and Y Linear Velocity Plots" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/linear_velocity.png" alt="X and Y Linear Velocity Plots" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Midpoint X & Y Linear Velocities</p>
                             </div>
                             <div>
-                                <img src="Four Bar Mechanism/motor_torque.png" alt="Motor Torque Plot" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/motor_torque.png" alt="Motor Torque Plot" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Motor Torque Under Gravity (lbf·in)</p>
                             </div>
                             <div>
-                                <img src="Four Bar Mechanism/bearing_reactions.png" alt="Bearing Reaction Forces" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Four Bar Mechanism/bearing_reactions.png" alt="Bearing Reaction Forces" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Bearing 1 & NewBearing Reactions</p>
                             </div>
                         </div>
@@ -551,45 +571,46 @@
                     </div>
                     <div class="mt-6 space-y-4 pt-4 border-t border-slate-700">
                         <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Fabrication, Prototyping & Assembly Gallery</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <p class="text-xs text-slate-400">Click any image to enlarge full size.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             <div>
-                                <img src="Can Knockdown Project 2/more parts.jpeg" alt="Component Collection" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/more parts.jpeg" alt="Component Collection" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Hardware Prototype</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/cans pic.jpeg" alt="3D Printed Cans" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/cans pic.jpeg" alt="3D Printed Cans" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">3D Printed Target Cans</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/measure1.jpeg" alt="Measuring Parts" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/measure1.jpeg" alt="Measuring Parts" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Precision Measurement & Prep</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/parts 1.jpeg" alt="3D Printed Components" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/parts 1.jpeg" alt="3D Printed Components" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Printed Carriages & Mounts</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/proto1.jpeg" alt="Early Prototyping" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/proto1.jpeg" alt="Early Prototyping" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Initial Prototype Fit-Check</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/final assem 2.jpeg" alt="Gantry Axis Build" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/final assem 2.jpeg" alt="Gantry Axis Build" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Dual X-Axis Rail Assembly</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/final assem 3.jpeg" alt="Drive Mechanism Detail" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/final assem 3.jpeg" alt="Drive Mechanism Detail" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Timing Belt & Motor Drive</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/final assem 4.jpeg" alt="Combined Carriage Detail" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/final assem 4.jpeg" alt="Combined Carriage Detail" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Combined Y-Carriage Mount</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/final physical.jpeg" alt="Final Physical Assembly" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/final physical.jpeg" alt="Final Physical Assembly" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Final Physical Assembly</p>
                             </div>
                             <div>
-                                <img src="Can Knockdown Project 2/wiring1.jpg" alt="MKS Board + Wiring" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <img src="Can Knockdown Project 2/wiring1.jpg" alt="MKS Board + Wiring" class="rounded-lg w-full h-52 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-sm cursor-zoom-in hover:border-brand-blue transition">
                                 <p class="text-xs text-slate-400 mt-1 text-center font-medium">Electronic Wiring</p>
                             </div>
                             <div class="col-span-full mt-4 pt-3 border-t border-slate-700">
@@ -624,7 +645,7 @@
                     "Calibrated and controlled hardware via an MKS controller board running custom firmware paired with Repetier-Host to draw precise circles and squares.",
                     `<div class="mt-4 space-y-3">
                         <p class="text-xs font-semibold text-brand-orange uppercase tracking-wider">Project Gallery & Demos</p>
-                        <img src="Projects/plotter_result.jpg" alt="Final Drawing Output" class="rounded-lg w-full border border-slate-700 shadow-md">
+                        <img src="Projects/plotter_result.jpg" alt="Final Drawing Output" class="rounded-lg w-full max-h-80 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-md cursor-zoom-in hover:border-brand-blue transition">
                         <div class="flex flex-col sm:flex-row gap-2 pt-1">
                             <a href="https://drive.google.com/file/d/1GxRgQnDaVxa90eglJGajJcBMzXrlHi1F/view?usp=drive_link" target="_blank" class="flex-1 text-center bg-brand-orange text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:opacity-90 transition">▶ Watch Demo Video 1</a>
                             <a href="https://drive.google.com/file/d/1xFLChgQBWc8szn20JOyZ9Eh2SaBOTd6o/view?usp=drive_link" target="_blank" class="flex-1 text-center bg-sky-600 text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-sky-700 transition">▶ Watch Demo Video 2</a>
@@ -654,9 +675,30 @@
                 });
             });
 
-            // Close modals with the Escape key
+            // Lightbox backdrop click & gallery image click-to-enlarge
+            const lightboxOverlay = document.getElementById('imageLightbox');
+            if (lightboxOverlay) {
+                lightboxOverlay.addEventListener('click', (e) => {
+                    if (e.target === lightboxOverlay) closeLightbox();
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                const clickedImg = e.target.closest('#modalContent img');
+                if (clickedImg && clickedImg.id !== 'cadMainView') {
+                    const captionText = clickedImg.parentElement?.querySelector('p')?.textContent?.trim() || clickedImg.alt || '';
+                    openLightbox(clickedImg.getAttribute('src'), captionText);
+                }
+            });
+
+            // Close lightbox first on Escape, or close open modals
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
+                    const lightbox = document.getElementById('imageLightbox');
+                    if (lightbox && !lightbox.classList.contains('hidden')) {
+                        closeLightbox();
+                        return;
+                    }
                     document.getElementById('projectDetailModal').classList.add('hidden');
                     document.getElementById('addProjectModal').classList.add('hidden');
                 }
@@ -685,8 +727,8 @@
             const grid = document.getElementById('projectsGrid');
             grid.innerHTML = '';
 
-            const filtered = currentFilter === 'All' 
-                ? projects 
+            const filtered = currentFilter === 'All'
+                ? projects
                 : projects.filter(p => p.tag === currentFilter);
 
             if (filtered.length === 0) {
@@ -702,7 +744,7 @@
             filtered.forEach(project => {
                 const card = document.createElement('div');
                 card.className = "cursor-pointer bg-brand-darkCard rounded-2xl border border-slate-800 overflow-hidden hover:border-brand-blue/60 transition-all duration-300 hover:-translate-y-1 shadow-lg group flex flex-col";
-                
+
                 card.innerHTML = `
                     <div class="relative h-52 overflow-hidden bg-slate-950">
                         <img src="${project.coverImg}" alt="${project.title}" class="w-full h-full object-contain p-2 bg-slate-900 group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/1e293b/0284c7?text=CAD+View'">
@@ -737,9 +779,7 @@
                     </div>
                 `;
 
-                // Clicking anywhere on the card opens the project page
                 card.addEventListener('click', () => openProjectModal(project.id));
-
                 grid.appendChild(card);
             });
         }
@@ -762,7 +802,7 @@
             if (!project) return;
 
             const modalContent = document.getElementById('modalContent');
-            
+
             let galleryHTML = '';
             if (project.isInteractiveCAD && project.cadViews) {
                 galleryHTML = `
@@ -779,13 +819,13 @@
                                 <i class="fa-solid fa-cube mr-1"></i> Isometric
                             </button>
                             <button onclick="switchCadView('${project.cadViews.front}', this)" class="cad-tab border-2 border-transparent hover:border-slate-700 rounded-lg py-2 bg-slate-950 text-xs text-center text-slate-200 font-medium transition-all">
-                                <i class="fa-solid fa-[#] mr-1"></i> Front Elevation
+                                <i class="fa-solid fa-square mr-1"></i> Front Elevation
                             </button>
                             <button onclick="switchCadView('${project.cadViews.side}', this)" class="cad-tab border-2 border-transparent hover:border-slate-700 rounded-lg py-2 bg-slate-950 text-xs text-center text-slate-200 font-medium transition-all">
-                                <i class="fa-solid fa-[#] mr-1"></i> Side Profile
+                                <i class="fa-solid fa-arrows-left-right mr-1"></i> Side Profile
                             </button>
                             <button onclick="switchCadView('${project.cadViews.top}', this)" class="cad-tab border-2 border-transparent hover:border-slate-700 rounded-lg py-2 bg-slate-950 text-xs text-center text-slate-200 font-medium transition-all">
-                                <i class="fa-solid fa-[#] mr-1"></i> Top Down
+                                <i class="fa-solid fa-arrows-up-down mr-1"></i> Top Down
                             </button>
                         </div>
                     </div>
@@ -793,7 +833,7 @@
             } else {
                 galleryHTML = `
                     <div class="relative h-64 sm:h-80 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 mb-8">
-                        <img src="${project.coverImg}" class="w-full h-full object-cover">
+                        <img src="${project.coverImg}" alt="${project.title}" class="w-full h-full object-contain p-2 bg-slate-900 cursor-zoom-in">
                     </div>
                 `;
             }
@@ -936,7 +976,7 @@
             function toggleTheme() {
                 document.body.classList.toggle('light');
                 const isLight = document.body.classList.contains('light');
-                
+
                 if (isLight) {
                     document.body.classList.remove('bg-brand-darkBg', 'text-slate-100');
                     document.body.classList.add('bg-slate-50', 'text-slate-900');
