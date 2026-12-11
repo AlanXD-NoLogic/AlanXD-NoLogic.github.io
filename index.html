@@ -304,7 +304,7 @@
                     </p>
 
                     <div class="space-y-3">
-                        <a href="mailto:engineer@example.com" class="flex items-center gap-4 p-3.5 rounded-xl bg-brand-darkCard border border-slate-800 hover:border-brand-blue/50 transition-colors group">
+                        <a href="mailto:alandong952@gmail.com" class="flex items-center gap-4 p-3.5 rounded-xl bg-brand-darkCard border border-slate-800 hover:border-brand-blue/50 transition-colors group">
                             <div class="w-10 h-10 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
@@ -314,7 +314,7 @@
                             </div>
                         </a>
 
-                        <a href="https://linkedin.com" target="_blank" class="flex items-center gap-4 p-3.5 rounded-xl bg-brand-darkCard border border-slate-800 hover:border-brand-blue/50 transition-colors group">
+                        <a href="https://www.linkedin.com/in/alan-xian-xing-dong-116606310" target="_blank" class="flex items-center gap-4 p-3.5 rounded-xl bg-brand-darkCard border border-slate-800 hover:border-brand-blue/50 transition-colors group">
                             <div class="w-10 h-10 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </div>
@@ -432,9 +432,7 @@
             top: "0daa8798-936d-42de-aa8e-ae1aa3f7f894_4d1dea.jpeg"
         };
 
-        // Default Pre-loaded Projects
-
-        // Loads the 3D model viewer (replaces the <script> tag that was breaking the page)
+        // Loads the 3D model viewer
         (function () {
             if (!document.getElementById('model-viewer-loader')) {
                 const s = document.createElement('script');
@@ -445,87 +443,8 @@
             }
         })();
 
-// Default Pre-loaded Projects
+        // Default Pre-loaded Projects
         const defaultProjects = [
-{
-    id: "four-bar-mechanism-analysis",
-    title: "Four-Bar Linkage: Kinematic & Dynamic Motion Study",
-    tag: "CAD / Mechanical",
-    shortDesc: "Kinematic and dynamic simulation of a planar four-bar crank-rocker linkage in SolidWorks Motion, resolving 9 Gruebler joint redundancies to evaluate coupler trace paths, velocity profiles, bearing reactions, and motor torque under gravity.",
-    coverImg: "Four Bar Mechanism/trace_paths.png",
-    isInteractiveCAD: true,
-    tools: ["SolidWorks Motion", "Kinematic Analysis", "Gruebler's Equation", "Dynamic Simulation", "CAD Modeling"],
-    specs: [
-        { label: "Mechanism Type", val: "Planar Four-Bar Crank-Rocker (1 DOF)" },
-        { label: "Ground Spacing", val: "130 mm Fixed Bearing Separation" },
-        { label: "Drive Input", val: "20 RPM (6.01 lbf·in) / 600 RPM (135.34 lbf·in)" },
-        { label: "Material & Loads", val: "Plain Carbon Steel + Gravitational Load" }
-    ],
-    highlights: [
-        "Assembled a planar four-bar crank-rocker linkage (Bearing, Crank, Extension coupler, and Rocker) in SolidWorks with a 130 mm fixed ground separation between primary pivot bearings.",
-        "Diagnosed 9 redundant kinematic constraints via Gruebler's Degree-of-Freedom count (estimated -8 DOF) and eliminated them by converting over-constrained revolute hinges into cylindrical (concentric) and spherical joints.",
-        "Simulated a 20 RPM constant-speed rotary motor across a 5-second window to generate closed coupler trace paths at the 1/4, 1/2, and 3/4 extension points.",
-        "Exported coupler midpoint linear velocity datasets to CSV, capturing cyclic X and Y velocities between -6.0 in/s and +5.0 in/s across motion cycles.",
-        "Assigned Plain Carbon Steel properties and enabled gravity to evaluate peak motor torque (6.01 lbf·in at 158.4° crank angle), bearing reaction forces (2.80 lbf on Bearing 1; 2.21 lbf on NewBearing), and high-speed power demand (960.8 W / 1.29 hp at 600 RPM).",
-        `<div class="mt-6 space-y-3 pt-4 border-t border-slate-700">
-            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Key Dynamic Analysis Findings</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
-                    <span class="text-slate-400 block">Peak Motor Torque & Crank Angle (20 RPM)</span>
-                    <span class="text-sm font-semibold text-white">6.01 lbf·in at 158.4° (t = 1.32 s & 4.32 s)</span>
-                </div>
-                <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
-                    <span class="text-slate-400 block">Max Vertical Bearing Reaction Forces</span>
-                    <span class="text-sm font-semibold text-white">2.80 lbf (Bearing 1) / 2.21 lbf (NewBearing)</span>
-                </div>
-                <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
-                    <span class="text-slate-400 block">Minimum Motor Power @ 600 RPM</span>
-                    <span class="text-sm font-semibold text-white">960.8 W (1.29 hp) at 135.34 lbf·in Peak Torque</span>
-                </div>
-                <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
-                    <span class="text-slate-400 block">Negative Torque / Braking Behavior</span>
-                    <span class="text-sm font-semibold text-white">Motor brakes link descent & inertia to hold constant RPM</span>
-                </div>
-            </div>
-        </div>
-        <div class="mt-6 space-y-2 pt-4 border-t border-slate-700">
-            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Interactive 3D Linkage Assembly</h4>
-            <p class="text-xs text-slate-400 mb-2">Click and drag below to inspect the four-bar mechanism geometry in real time.</p>
-            <model-viewer src="Four Bar Mechanism/4bar_model.glb" alt="3D CAD Model of Four-Bar Mechanism" auto-rotate camera-controls class="w-full h-80 rounded-lg border border-slate-700 bg-slate-900 shadow-md"></model-viewer>
-        </div>
-        <div class="mt-6 space-y-4 pt-4 border-t border-slate-700">
-            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Kinematic & Dynamic Simulation Results</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                <div>
-                    <img src="Four Bar Mechanism/trace_paths.png" alt="Four-Bar Coupler Trace Paths" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Coupler Trace Paths (1/4, 1/2, 3/4)</p>
-                </div>
-                <div>
-                    <img src="Four Bar Mechanism/dof_before.png" alt="Gruebler Count 9 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Initial DOF Check (9 Redundancies)</p>
-                </div>
-                <div>
-                    <img src="Four Bar Mechanism/dof_after.png" alt="Resolved 0 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Resolved Constraints (0 Redundancies)</p>
-                </div>
-                <div>
-                    <img src="Four Bar Mechanism/linear_velocity.png" alt="X and Y Linear Velocity Plots" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Midpoint X & Y Linear Velocities</p>
-                </div>
-                <div>
-                    <img src="Four Bar Mechanism/motor_torque.png" alt="Motor Torque Plot" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Motor Torque Under Gravity (lbf·in)</p>
-                </div>
-                <div>
-                    <img src="Four Bar Mechanism/bearing_reactions.png" alt="Bearing Reaction Forces" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
-                    <p class="text-xs text-slate-400 mt-1 text-center font-medium">Bearing 1 & NewBearing Reactions</p>
-                </div>
-            </div>
-        </div>`
-    ],
-    challenges: "Applying four standard revolute (hinge) mates in a planar loop introduced 9 redundant constraints (estimated -8 DOF), causing the SolidWorks Motion solver to over-constrain the assembly.",
-    solution: "Re-engineered the kinematic joints by changing the coupler-to-rocker mate to concentric (cylindrical) and the rocker-to-ground mate to spherical, eliminating all 9 redundancies while preserving exact planar motion."
-}
             {
                 id: "can-knockdown-gantry",
                 title: "Can Knockdown: Automated Retrieval Gantry System",
@@ -606,6 +525,85 @@
                 solution: "Established a fixed corner origin routine via custom firmware paired with a tactile reset button, automating zero-reference tracking and ensuring consistent mechanical limits."
             },
             {
+                id: "four-bar-mechanism-analysis",
+                title: "Four-Bar Linkage: Kinematic & Dynamic Motion Study",
+                tag: "CAD / Mechanical",
+                shortDesc: "Kinematic and dynamic simulation of a planar four-bar crank-rocker linkage in SolidWorks Motion, resolving 9 Gruebler joint redundancies to evaluate coupler trace paths, velocity profiles, bearing reactions, and motor torque under gravity.",
+                coverImg: "Four Bar Mechanism/trace_paths.png",
+                isInteractiveCAD: true,
+                tools: ["SolidWorks Motion", "Kinematic Analysis", "Gruebler's Equation", "Dynamic Simulation", "CAD Modeling"],
+                specs: [
+                    { label: "Mechanism Type", val: "Planar Four-Bar Crank-Rocker (1 DOF)" },
+                    { label: "Ground Spacing", val: "130 mm Fixed Bearing Separation" },
+                    { label: "Drive Input", val: "20 RPM (6.01 lbf·in) / 600 RPM (135.34 lbf·in)" },
+                    { label: "Material & Loads", val: "Plain Carbon Steel + Gravitational Load" }
+                ],
+                highlights: [
+                    "Assembled a planar four-bar crank-rocker linkage (Bearing, Crank, Extension coupler, and Rocker) in SolidWorks with a 130 mm fixed ground separation between primary pivot bearings.",
+                    "Diagnosed 9 redundant kinematic constraints via Gruebler's Degree-of-Freedom count (estimated -8 DOF) and eliminated them by converting over-constrained revolute hinges into cylindrical (concentric) and spherical joints.",
+                    "Simulated a 20 RPM constant-speed rotary motor across a 5-second window to generate closed coupler trace paths at the 1/4, 1/2, and 3/4 extension points.",
+                    "Exported coupler midpoint linear velocity datasets to CSV, capturing cyclic X and Y velocities between -6.0 in/s and +5.0 in/s across motion cycles.",
+                    "Assigned Plain Carbon Steel properties and enabled gravity to evaluate peak motor torque (6.01 lbf·in at 158.4° crank angle), bearing reaction forces (2.80 lbf on Bearing 1; 2.21 lbf on NewBearing), and high-speed power demand (960.8 W / 1.29 hp at 600 RPM).",
+                    `<div class="mt-6 space-y-3 pt-4 border-t border-slate-700">
+                        <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Key Dynamic Analysis Findings</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                            <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
+                                <span class="text-slate-400 block">Peak Motor Torque & Crank Angle (20 RPM)</span>
+                                <span class="text-sm font-semibold text-white">6.01 lbf·in at 158.4° (t = 1.32 s & 4.32 s)</span>
+                            </div>
+                            <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
+                                <span class="text-slate-400 block">Max Vertical Bearing Reaction Forces</span>
+                                <span class="text-sm font-semibold text-white">2.80 lbf (Bearing 1) / 2.21 lbf (NewBearing)</span>
+                            </div>
+                            <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
+                                <span class="text-slate-400 block">Minimum Motor Power @ 600 RPM</span>
+                                <span class="text-sm font-semibold text-white">960.8 W (1.29 hp) at 135.34 lbf·in Peak Torque</span>
+                            </div>
+                            <div class="bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
+                                <span class="text-slate-400 block">Negative Torque / Braking Behavior</span>
+                                <span class="text-sm font-semibold text-white">Motor brakes link descent & inertia to hold constant RPM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 space-y-2 pt-4 border-t border-slate-700">
+                        <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Interactive 3D Linkage Assembly</h4>
+                        <p class="text-xs text-slate-400 mb-2">Click and drag below to inspect the four-bar mechanism geometry in real time.</p>
+                        <model-viewer src="Four Bar Mechanism/4bar_model.glb" alt="3D CAD Model of Four-Bar Mechanism" auto-rotate camera-controls class="w-full h-80 rounded-lg border border-slate-700 bg-slate-900 shadow-md"></model-viewer>
+                    </div>
+                    <div class="mt-6 space-y-4 pt-4 border-t border-slate-700">
+                        <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">Kinematic & Dynamic Simulation Results</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                            <div>
+                                <img src="Four Bar Mechanism/trace_paths.png" alt="Four-Bar Coupler Trace Paths" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Coupler Trace Paths (1/4, 1/2, 3/4)</p>
+                            </div>
+                            <div>
+                                <img src="Four Bar Mechanism/dof_before.png" alt="Gruebler Count 9 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Initial DOF Check (9 Redundancies)</p>
+                            </div>
+                            <div>
+                                <img src="Four Bar Mechanism/dof_after.png" alt="Resolved 0 Redundancies" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Resolved Constraints (0 Redundancies)</p>
+                            </div>
+                            <div>
+                                <img src="Four Bar Mechanism/linear_velocity.png" alt="X and Y Linear Velocity Plots" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Midpoint X & Y Linear Velocities</p>
+                            </div>
+                            <div>
+                                <img src="Four Bar Mechanism/motor_torque.png" alt="Motor Torque Plot" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Motor Torque Under Gravity (lbf·in)</p>
+                            </div>
+                            <div>
+                                <img src="Four Bar Mechanism/bearing_reactions.png" alt="Bearing Reaction Forces" class="rounded-lg w-full h-44 object-cover border border-slate-700 shadow-sm">
+                                <p class="text-xs text-slate-400 mt-1 text-center font-medium">Bearing 1 & NewBearing Reactions</p>
+                            </div>
+                        </div>
+                    </div>`
+                ],
+                challenges: "Applying four standard revolute (hinge) mates in a planar loop introduced 9 redundant constraints (estimated -8 DOF), causing the SolidWorks Motion solver to over-constrain the assembly.",
+                solution: "Re-engineered the kinematic joints by changing the coupler-to-rocker mate to concentric (cylindrical) and the rocker-to-ground mate to spherical, eliminating all 9 redundancies while preserving exact planar motion."
+            },
+            {
                 id: "2d-gantry-plotter",
                 title: "Modular 3-Axis CNC Gantry Plotter",
                 tag: "Prototyping",
@@ -637,6 +635,7 @@
                 solution: "Stacked the Y-axis assembly on aluminum risers directly above the X-axis carriage holding the paper, ensuring smooth, orthogonal 2D motion without binding."
             }
         ];
+
         // State Management
         let projects = [];
         let currentFilter = 'All';
@@ -665,7 +664,7 @@
         });
 
         function loadProjects() {
-            const saved = localStorage.getItem('engineering_portfolio_projects');
+            const saved = localStorage.getItem('engineering_portfolio_projects_v2');
             if (saved) {
                 try {
                     projects = JSON.parse(saved);
@@ -678,7 +677,7 @@
         }
 
         function saveProjects() {
-            localStorage.setItem('engineering_portfolio_projects', JSON.stringify(projects));
+            localStorage.setItem('engineering_portfolio_projects_v2', JSON.stringify(projects));
         }
 
         // Render Cards
@@ -955,3 +954,5 @@
             mobileToggle.addEventListener('click', toggleTheme);
         }
     </script>
+</body>
+</html>
