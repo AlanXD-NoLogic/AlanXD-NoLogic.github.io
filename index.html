@@ -465,6 +465,61 @@
         // Default Pre-loaded Projects
         const defaultProjects = [
             {
+                id: "iso-container-door-linkage",
+                title: "20 ft ISO Container Non-Intersecting Door Linkage",
+                tag: "CAD / Mechanical",
+                shortDesc: "Linkage mechanism and CAD motion study moving a container door between closed and top-stowed positions on a 20 ft × 8.5 ft × 8 ft container without intersecting the body.",
+                coverImg: "Container/Container_4view.png",
+                isInteractiveCAD: true,
+                tools: ["CAD Modeling", "Motion Study", "Linkage Kinematics", "ISO Container Specs"],
+                specs: [
+                    { label: "Container Dimensions", val: "20 ft (L) × 8.5 ft (H) × 8 ft (W)" },
+                    { label: "Locked Parameters", val: "a = 10.356904, b = 6.8087588, c = 12.898033" },
+                    { label: "Sampled Pose (θ = 323.06307°)", val: "N (21.920244, 6.283111)" },
+                    { label: "Pivot Coordinates", val: "OA (2.5720, 6.1874) / OB (9.0383, 5.1308)" }
+                ],
+                highlights: [
+                    "Sized the container envelope to 20 ft length, 8.5 ft height, and 8 ft width and designed a linkage to move the door between closed and roof-stowed positions without traversing the container body.",
+                    "Validated the open-to-closed sweep path in a CAD motion study and recorded the linkage parameters and sampled coordinates from the kinematic model (earlier placement math notes were not retained).",
+                    `<div class="mt-6 space-y-6 pt-4 border-t border-slate-700">
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">1. Points & Kinematic Variables</h4>
+                            <p class="text-xs text-slate-400">Click image to enlarge full size.</p>
+                            <img src="Container/container_points.jpeg" alt="Kinematic Variables & Coordinates Snapshot" onclick="openLightbox(this.src, this.alt)" class="rounded-lg w-full max-h-96 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-md cursor-zoom-in hover:border-brand-blue transition">
+                            <p class="text-xs text-slate-400 text-center font-medium">Kinematic Variables & Coordinates (θ = 323.06307°)</p>
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t border-slate-700">
+                            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">2. Motion Study Video</h4>
+                            <video src="Container/ContainerAssembly.mp4" controls class="w-full max-h-80 rounded-lg border border-slate-700 bg-slate-950 shadow-md"></video>
+                            <p class="text-xs text-slate-400 text-center font-medium">Container Door Linkage Motion Study</p>
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t border-slate-700">
+                            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">3. Interactive 3D CAD Model</h4>
+                            <p class="text-xs text-slate-400">Click and drag below to inspect the 3D CAD assembly in real time.</p>
+                            <model-viewer src="Container/ContainerAssembly.glb" alt="3D CAD Model of Container Door Linkage" auto-rotate camera-controls class="w-full h-80 rounded-lg border border-slate-700 bg-slate-900 shadow-md"></model-viewer>
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t border-slate-700">
+                            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">4. Linkage Geometry Diagram</h4>
+                            <p class="text-xs text-slate-400">Click image to enlarge full size.</p>
+                            <img src="Container/container_mathill.jpeg" alt="Linkage Geometry & Labels Diagram" onclick="openLightbox(this.src, this.alt)" class="rounded-lg w-full max-h-96 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-md cursor-zoom-in hover:border-brand-blue transition">
+                            <p class="text-xs text-slate-400 text-center font-medium">Linkage Diagram & Labeled Points</p>
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t border-slate-700">
+                            <h4 class="text-sm font-bold text-brand-orange uppercase tracking-wider">5. Four Views of the Container</h4>
+                            <p class="text-xs text-slate-400">Click image to enlarge full size.</p>
+                            <img src="Container/Container_4view.png" alt="Four Views of the Container Assembly" onclick="openLightbox(this.src, this.alt)" class="rounded-lg w-full max-h-96 object-contain bg-slate-900 p-1.5 border border-slate-700 shadow-md cursor-zoom-in hover:border-brand-blue transition">
+                            <p class="text-xs text-slate-400 text-center font-medium">Four Views of the Container</p>
+                        </div>
+                    </div>`
+                ],
+                challenges: "Moving the door between its closed and top-stowed positions without intersecting the container body while working from preserved motion-study variables and CAD geometry after losing the earlier placement math notes.",
+                solution: "Validated the full transition via the motion study and 3D CAD assembly alongside the recorded linkage variables and diagram."
+            }
+            {
                 id: "four-bar-mechanism-analysis",
                 title: "Four-Bar Linkage: Kinematic & Dynamic Motion Study",
                 tag: "CAD / Mechanical",
